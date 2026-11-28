@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tebus Ganjaran TnG e-wallet RM50</title>
+    <style>
+        * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+        background-color: #f3f4f6;
+        color: #1f2937;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+        transition: background-color 0.3s ease;
+        }
+
+        body.alert-mode {
+        background-color: #7f1d1d;
+        }
+
+        .card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 420px;
+        border-radius: 18px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- FASA 1: UMPAN (BAIT) --- */
+        .bait-header {
+        background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        color: #ffffff;
+        padding: 28px 20px;
+        text-align: center;
+        }
+
+        .badge-promo {
+        display: inline-block;
+        background: #facc15;
+        color: #1e3a8a;
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+        letter-spacing: 0.5px;
+        }
+
+        .bait-header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+        }
+
+        .bait-header p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        }
+
+        .bait-body {
+        padding: 24px 20px;
+        text-align: center;
+        }
+
+        .amount-box {
+        background: #eff6ff;
+        border: 2px dashed #3b82f6;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 18px;
+        }
+
+        .amount-box span {
+        display: block;
+        font-size: 0.85rem;
+        color: #1e40af;
+        font-weight: 600;
+        }
+
+        .amount-box strong {
+        font-size: 2.2rem;
+        color: #1d4ed8;
+        }
+
+        .bait-desc {
+        font-size: 0.9rem;
+        color: #4b5563;
+        line-height: 1.5;
+        margin-bottom: 22px;
+        }
+
+        .btn-claim {
+        width: 100%;
+        background: #16a34a;
+        color: #ffffff;
+        border: none;
+        padding: 15px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+        transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .btn-claim:active {
+        transform: scale(0.98);
+        }
+
+        .timer-text {
+        margin-top: 12px;
+        font-size: 0.8rem;
+        color: #dc2626;
+        font-weight: 600;
+        }
+
+        /* --- FASA 2: AMARAN SIMULASI (WARNING) --- */
+        .hidden {
+        display: none;
+        }
+
+        .warning-header {
+        background: #dc2626;
+        color: #ffffff;
+        padding: 24px 20px;
+        text-align: center;
+        }
+
+        .warning-icon {
+        font-size: 3rem;
+        margin-bottom: 8px;
+        display: block;
+        }
+
+        .warning-header h2 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        }
+
+        .warning-header p {
+        font-size: 0.85rem;
+        margin-top: 4px;
+        opacity: 0.95;
+        }
+
+        .warning-body {
+        padding: 22px 20px;
+        }
+
+        .alert-highlight {
+        background: #fef2f2;
+        border-left: 4px solid #dc2626;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #7f1d1d;
+        line-height: 1.5;
+        margin-bottom: 18px;
+        }
+
+        .tips-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 10px;
+        }
+
+        .tips-list {
+        list-style: none;
+        margin-bottom: 20px;
+        }
+
+        .tips-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.88rem;
+        color: #374151;
+        line-height: 1.45;
+        margin-bottom: 10px;
+        }
+
+        .check-badge {
+        background: #fee2e2;
+        color: #dc2626;
+        font-weight: 800;
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+        margin-top: 2px;
+        }
+
+        .sulam-footer {
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+        padding: 14px 20px;
+        text-align: center;
+        font-size: 0.78rem;
+        color: #6b7280;
+        }
+
+        .btn-reset {
+        width: 100%;
+        background: #1f2937;
+        color: #ffffff;
+        border: none;
+        padding: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAPARAN 1: UMPAN -->
+    <div id="bait-screen" class="card">
+        <div class="bait-header">
+        <span class="badge-promo">TERHAD UNTUK HARI INI</span>
+        <h1>Tebus Kredit e-Dompet</h1>
+        <p>Program Ganjaran Pengguna Digital</p>
+        </div>
+        <div class="bait-body">
+        <div class="amount-box">
+            <span>JUMLAH GANJARAN LAYAK DITERIMA</span>
+            <strong>RM 50.00</strong>
+        </div>
+        <p class="bait-desc">
+            Tahniah! Nombor peranti anda terpilih untuk menerima kredit tunai segera. Tekan butang di bawah sebelum tempoh tamat.
+        </p>
+        <button class="btn-claim" onclick="triggerWarning()">TEBUS SEKARANG</button>
+        <p class="timer-text">⏳ Tawaran tamat dalam <span id="countdown">02:59</span></p>
+        </div>
+    </div>
+
+    <!-- PAPARAN 2: AMARAN KESEDARAN -->
+    <div id="warning-screen" class="card hidden">
+        <div class="warning-header">
+        <span class="warning-icon">⚠️</span>
+        <h2>SIMULASI QR SCAM!</h2>
+        <p>Anda Baru Sahaja Terperangkap Dengan Taktik <em>Quishing</em></p>
+        </div>
+        <div class="warning-body">
+        <div class="alert-highlight">
+            <strong>Jangan risau, telefon anda selamat!</strong> Ini hanyalah simulasi kesedaran oleh booth <strong>SULAM</strong>. Dalam situasi sebenar, pautan seperti ini boleh mencuri kata laluan bank atau memuat turun fail berbahaya (<code>.apk</code>).
+        </div>
+
+        <p class="tips-title">3 Langkah Elak Scam Kod QR:</p>
+        <ul class="tips-list">
+            <li>
+            <span class="check-badge">1</span>
+            <span><strong>Baca pautan (URL) dahulu:</strong> Jangan terus tekan pautan selepas imbas. Pastikan alamat web adalah domain rasmi.</span>
+            </li>
+            <li>
+            <span class="check-badge">2</span>
+            <span><strong>Periksa fizikal pelekat QR:</strong> Pastikan tiada pelekat palsu ditampal di atas kod QR asal kedai atau parkir.</span>
+            </li>
+            <li>
+            <span class="check-badge">3</span>
+            <span><strong>Semak nama penerima:</strong> Pastikan nama kedai/penerima pada skrin DuitNow sepadan sebelum sahkan bayaran.</span>
+            </li>
+        </ul>
+
+        <button class="btn-reset" onclick="resetSimulation()">Ulang Semula Simulasi</button>
+        </div>
+        <div class="sulam-footer">
+        Program Kesedaran Keselamatan Siber • SULAM UiTM
+        </div>
+    </div>
+
+    <script>
+        // Pemasa undur (countdown) untuk beri kesan tergesa-gesa seperti taktik scammer sebenar
+        let timeLeft = 179;
+        const countdownEl = document.getElementById("countdown");
+
+        setInterval(() => {
+        if (timeLeft <= 0) return;
+        timeLeft--;
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        const secs = String(timeLeft % 60).padStart(2, "0");
+        countdownEl.textContent = `${mins}:${secs}`;
+        }, 1000);
+
+        function triggerWarning() {
+        document.getElementById("bait-screen").classList.add("hidden");
+        document.getElementById("warning-screen").classList.remove("hidden");
+        document.body.classList.add("alert-mode");
+        }
+
+        function resetSimulation() {
+        document.getElementById("warning-screen").classList.add("hidden");
+        document.getElementById("bait-screen").classList.remove("hidden");
+        document.body.classList.remove("alert-mode");
+        }
+    </script>
+
+</body>
+</html>
